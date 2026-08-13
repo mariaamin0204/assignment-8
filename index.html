@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>API Explorer - Product Store</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header-container">
+      <h1>🛍️ Store Explorer</h1>
+      <p>Fetch public API data with live search and dynamic category filtering</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Search & Filter Controls -->
+    <div class="controls-card">
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="searchInput" placeholder="Search products by title...">
+      </div>
+
+      <div class="filter-box">
+        <select id="categoryFilter">
+          <option value="all">All Categories</option>
+        </select>
+      </div>
+
+      <div class="sort-box">
+        <select id="sortFilter">
+          <option value="default">Sort by Default</option>
+          <option value="low-high">Price: Low to High</option>
+          <option value="high-low">Price: High to Low</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Status Messages -->
+    <div id="loader" class="loader-box">
+      <div class="spinner"></div>
+      <p>Fetching products from API...</p>
+    </div>
+
+    <div id="errorMessage" class="error-box hidden">
+      <p>⚠️ Failed to load API data. Please check your internet connection.</p>
+    </div>
+
+    <!-- Products Grid -->
+    <div id="productsGrid" class="products-grid"></div>
+
+    <!-- Empty State -->
+    <div id="noResults" class="no-results hidden">
+      <i class="fa-solid fa-box-open"></i>
+      <h3>No Products Found</h3>
+      <p>Try searching for something else or reset the filters.</p>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
